@@ -24,25 +24,9 @@ window.addEventListener('scroll', function() {
     }
 });
 
-// Add fade-in animation to sections
-const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
-    observer.observe(section);
+// DOM loaded event listener
+document.addEventListener('DOMContentLoaded', () => {
+    // Add any future DOM-loaded initialization here if needed
 });
 
 // Close mobile menu when clicking a link
